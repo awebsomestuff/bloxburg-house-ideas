@@ -1,0 +1,378 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  lastmod?: string;
+  ogImage?: string;
+}
+
+const { title, description, lastmod, ogImage } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage || '/images/cropped-Welcome-to-Bloxburg-Logoo-1.webp', Astro.site).href;
+const metaDescription = description || 'Bloxburg House Ideas - Find inspiration for your next Roblox Bloxburg build!';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.webp" />
+    <link rel="canonical" href={canonicalURL.href} />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content="Bloxburg House Ideas" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Bloxburg House Ideas",
+      "url": "https://bloxburg-house-ideas.com"
+    })} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="logo-link">
+          <img
+            src="/images/cropped-Welcome-to-Bloxburg-Logoo.webp"
+            alt="Bloxburg House Ideas"
+            width="512"
+            height="103"
+            class="logo"
+            fetchpriority="high"
+          />
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu" id="menuToggle">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/one-story/">One-Story</a></li>
+            <li><a href="/two-story/">Two-Story</a></li>
+            <li><a href="/modern/">Modern</a></li>
+            <li><a href="/no-gamepass/">No Gamepass</a></li>
+            <li><a href="/how-to-build/">How to Build</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>2026 &copy; Bloxburg House Ideas</p>
+        <nav class="footer-nav">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-of-service/">Terms of Service</a>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+    <script>
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      menuToggle?.addEventListener('click', () => {
+        mainNav?.classList.toggle('open');
+        menuToggle.classList.toggle('open');
+      });
+
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+          backToTop?.classList.add('visible');
+        } else {
+          backToTop?.classList.remove('visible');
+        }
+      });
+      backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // YouTube facade: load iframe on click
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest('.yt-facade');
+        if (!btn) return;
+        const id = btn.getAttribute('data-yt-id');
+        if (!id) return;
+        const wrap = btn.parentElement!;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+        iframe.title = 'YouTube video player';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0';
+        btn.remove();
+        wrap.appendChild(iframe);
+      });
+    </script>
+
+    <style is:global>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+          Ubuntu, Cantarell, sans-serif;
+        color: #222;
+        line-height: 1.6;
+        background: #fff;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: #01A9DB;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      .site-header {
+        background: #01A9DB;
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        min-height: 73px;
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .logo-link {
+        display: inline-block;
+      }
+
+      .logo {
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 512 / 103;
+      }
+
+      .main-nav ul {
+        list-style: none;
+        display: flex;
+        gap: 5px;
+      }
+
+      .main-nav a {
+        color: #fff;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 4px;
+        transition: background 0.2s;
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      .main-nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        text-decoration: none;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background: #fff;
+        border-radius: 3px;
+        transition: transform 0.3s, opacity 0.3s;
+      }
+
+      .menu-toggle.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+
+      .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      /* Main */
+      .site-main {
+        min-height: 60vh;
+        padding: 40px 0;
+      }
+
+      /* Content styles */
+      h1, h2, h3, h4 {
+        color: #01A9DB;
+        margin: 1.2em 0 0.6em;
+        line-height: 1.3;
+      }
+
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.6rem; }
+      h3 { font-size: 1.35rem; }
+      h4 { font-size: 1.15rem; }
+
+      p {
+        margin: 0.8em 0;
+      }
+
+      ul, ol {
+        margin: 0.8em 0;
+        padding-left: 2em;
+      }
+
+      li {
+        margin: 0.4em 0;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #222;
+        color: #aaa;
+        padding: 30px 0;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      .footer-nav {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .footer-nav a {
+        color: #ccc;
+        font-size: 0.85rem;
+      }
+
+      .footer-nav a:hover {
+        color: #fff;
+      }
+
+      /* Back to top */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 45px;
+        height: 45px;
+        background: #01A9DB;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.3rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+        z-index: 99;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background: #018db5;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+
+        .main-nav {
+          display: none;
+          width: 100%;
+          order: 3;
+        }
+
+        .main-nav.open {
+          display: block;
+        }
+
+        .main-nav ul {
+          flex-direction: column;
+          padding-top: 10px;
+        }
+
+        .main-nav a {
+          padding: 10px;
+        }
+
+        .logo {
+          max-width: 220px;
+        }
+
+        h1 { font-size: 1.5rem; }
+        h2 { font-size: 1.3rem; }
+      }
+    </style>
+  </body>
+</html>

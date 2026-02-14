@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://bloxburg-house-ideas.com/sitemap-index.xml

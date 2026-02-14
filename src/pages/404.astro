@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found - Bloxburg House Ideas"
+  description="The page you're looking for doesn't exist. Browse our Bloxburg house ideas instead!"
+>
+  <div class="not-found">
+    <h1>404</h1>
+    <p class="not-found-msg">Oops! This page doesn't exist.</p>
+    <p>The page you're looking for may have been moved or deleted. But don't worry, there are plenty of amazing Bloxburg builds to explore!</p>
+    <nav class="not-found-links">
+      <a href="/" class="not-found-btn">Go to Homepage</a>
+      <a href="/one-story/" class="not-found-btn">One-Story Ideas</a>
+      <a href="/two-story/" class="not-found-btn">Two-Story Ideas</a>
+      <a href="/modern/" class="not-found-btn">Modern Ideas</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .not-found h1 {
+    font-size: 6rem;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .not-found-msg {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0.5em 0;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 2em;
+  }
+
+  .not-found-btn {
+    display: inline-block;
+    background: #01A9DB;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+
+  .not-found-btn:hover {
+    background: #018db5;
+    text-decoration: none;
+  }
+</style>
